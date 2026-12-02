@@ -1,6 +1,6 @@
 # Handoff
 
-Working state between agent sessions; see "Session Continuity & Constrained Takeover Protocol" in AGENTS.md. Last updated 2026-11-03.
+Working state between agent sessions; see "Session Continuity & Constrained Takeover Protocol" in AGENTS.md. Last updated 2026-12-01.
 
 ## Current Milestone & Goal
 
@@ -8,6 +8,7 @@ Working state between agent sessions; see "Session Continuity & Constrained Take
 
 ## Completed & Verified
 
+- **Editor keys (owner, 2026-12-01, committed):** Backspace/Delete inside a line remove one character (`deleteChar` in `app/src/keys.ts`; ProseMirror joined a one-letter line to the line above and kept the letter); Enter gives Action except after a Character or Parenthetical; Enter in a parenthetical keeps its ")" and closes one left open. Ctrl/Cmd+1-9 already set elements: a real Windows keypress (SendInput) works in the current build, so the owner's report is not reproduced. Tests: new "Editing keys" e2e; two tests updated for the new Enter rule; full CDP 94/94, contract 4/4. WebDriver 93/94 (1 skipped IME), after replacing `.tools/msedgedriver` with 158.0.4370.45 to match WebView2 158 (owner-approved download; the 155 driver is kept as `msedgedriver-155.exe.bak`).
 - **RC Alpha prep (2026-11-02):**
   - File > Export/Import Review Package… and palette entries (commands existed since M5 step 6, unreachable).
   - Island Comments button opens Comments (was a stale "not available yet" placeholder); e2e updated.

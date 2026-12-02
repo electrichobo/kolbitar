@@ -33,7 +33,7 @@ The first shipping editor targets screenplays; later formats use dedicated schem
 
 Screenplays include scene heading, action, character cue, dialogue, parenthetical, transition, shot, section/act marker, lyric/custom block, and dual dialogue. A scene groups its blocks. A multi-line speech is not stored as a visual line per block.
 
-Tab changes the block type contextually, inspired by Final Draft. Shift+Tab reverses the applicable cycle. Enter creates the expected next block. Suggested initial transitions: heading -> action, character -> dialogue, parenthetical -> dialogue, transition -> heading. Exact cycles are configurable and tested for empty/nonempty blocks, selections, and autocomplete.
+Tab changes the block type contextually, inspired by Final Draft. Shift+Tab reverses the applicable cycle. Enter creates the expected next block: Action, except inside a speech (character -> dialogue, parenthetical -> dialogue); owner, 2026-12-01. Enter in a parenthetical leaves its ")" on the line and closes one left open. Ctrl/Cmd+1 to 9 set an element directly. Exact cycles are configurable and tested for empty/nonempty blocks, selections, and autocomplete.
 
 Tab never inserts space characters to simulate alignment. Provide an accessible alternative command and a way to leave the editing region by keyboard.
 

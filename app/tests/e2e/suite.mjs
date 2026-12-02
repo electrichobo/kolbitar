@@ -234,10 +234,8 @@ export async function runSuite({ driver, results, dataDir, screensDir }) {
     assert(b.at(-1).kind === "dialogue" && text(b.at(-1)) === "The tide is early.", `after parenthetical: ${b.at(-1).kind}`);
     await press("Enter");
     b = await blocks();
-    assert(b.at(-1).kind === "character", `Enter after dialogue -> ${b.at(-1).kind}`);
-    await press("Enter");
-    b = await blocks();
-    assert(b.at(-1).kind === "action" && b.length === n0 + 4, `Enter on empty character converts to action (got ${b.at(-1).kind}, ${b.length - n0} new)`);
+    // Owner, 2026-12-01: Enter gives Action except inside a speech.
+    assert(b.at(-1).kind === "action" && b.length === n0 + 4, `Enter after dialogue -> ${b.at(-1).kind} (${b.length - n0} new)`);
     await typeText("She waits.");
     await sleep(600); // new history group
     await press("Tab", ["shift"]);
@@ -1249,6 +1247,67 @@ export async function runSuite({ driver, results, dataDir, screensDir }) {
     return { card };
   });
 
+  await test("Editing keys (owner, 2026-12-01): Backspace on a line's last letter keeps the caret there; Ctrl/Cmd+number picks an element; Enter gives Action except mid-speech; a parenthetical keeps its ) on Enter", async () => {
+    await openFixture("page-boundaries");
+    const n0 = (await blocks()).length;
+    const at = () => app.evaluate("(() => { const s = __cirth.view.state.selection; let i = -1; __cirth.view.state.doc.forEach((n, off, idx) => { if (s.from > off && s.from < off + n.nodeSize) i = idx; }); return { i, kind: s.$from.parent.attrs.kind, text: s.$from.parent.textContent, off: s.$from.parentOffset }; })()");
+    await caretAtEndOf(n0 - 1);
+    await press("Enter");
+    await press("2", [MOD_KEY]); // Action
+    let a = await at();
+    assert(a.i === n0 && a.kind === "action", `Ctrl/Cmd+2 makes the new line Action: ${JSON.stringify(a)}`);
+    // Backspace on the only letter: the line stays, empty, with the caret in it.
+    const prevText = text((await blocks())[n0 - 1]);
+    await typeText("x");
+    await press("Backspace");
+    a = await at();
+    let b = await blocks();
+    assert(b.length === n0 + 1 && a.i === n0 && a.text === "" && a.kind === "action", `the caret stays in the emptied line: ${JSON.stringify(a)}, ${b.length} blocks`);
+    assert(text(b[n0 - 1]) === prevText, "the line above is untouched");
+    // A whole emoji goes with one Backspace; Delete removes the character after the caret.
+    await typeText("ab👍");
+    await press("Backspace");
+    assert((await at()).text === "ab", `one Backspace removes the whole emoji: ${(await at()).text}`);
+    await press("ArrowLeft");
+    await press("Delete");
+    assert((await at()).text === "a", `Delete removes the next character: ${(await at()).text}`);
+    await press("Backspace");
+    // Enter: Action, except inside a speech.
+    await typeText("Bob waits.");
+    await press("Enter");
+    assert((await at()).kind === "action", "after Action, Enter gives Action");
+    await press("3", [MOD_KEY]);
+    assert((await at()).kind === "character", "Ctrl/Cmd+3 makes it a Character cue");
+    await typeText("BOB");
+    await press("Enter");
+    assert((await at()).kind === "dialogue", "after a Character cue, Enter gives Dialogue");
+    await press("4", [MOD_KEY]);
+    a = await at();
+    assert(a.kind === "parenthetical" && a.text === "()" && a.off === 1, `Ctrl/Cmd+4 on an empty line opens a parenthetical: ${JSON.stringify(a)}`);
+    // Enter just before the ")": the parenthetical keeps it and Dialogue follows.
+    await typeText("quietly");
+    await press("Enter");
+    a = await at();
+    b = await blocks();
+    assert(a.kind === "dialogue" && a.text === "", `Enter in a parenthetical goes on to Dialogue: ${JSON.stringify(a)}`);
+    assert(text(b[a.i - 1]) === "(quietly)" && b[a.i - 1].kind === "parenthetical", `the ) stays on its line: ${text(b[a.i - 1])}`);
+    await typeText("Hello.");
+    await press("Enter");
+    assert((await at()).kind === "action", "after Dialogue, Enter gives Action");
+    // A parenthetical left open is closed on Enter.
+    await press("3", [MOD_KEY]);
+    await typeText("ANN");
+    await press("Enter");
+    await press("4", [MOD_KEY]);
+    await press("Delete"); // remove the ")"
+    await typeText("softly");
+    await press("Enter");
+    a = await at();
+    b = await blocks();
+    assert(text(b[a.i - 1]) === "(softly)" && a.kind === "dialogue", `an open parenthetical is closed: ${text(b[a.i - 1])}`);
+    assert(await storedMatchesEditor(), "every change is stored");
+  });
+
   await test("Autocomplete: cues, extensions, heading prefix/location/time, transitions; keys", async () => {
     await openFixture("long-120");
     const sug = () => app.evaluate("__cirth.suggestion()");
@@ -1267,7 +1326,8 @@ export async function runSuite({ driver, results, dataDir, screensDir }) {
     let b = await blocks();
     assert(text(b.at(-2)) === "MARGIT" && b.at(-2).kind === "character" && b.at(-1).kind === "dialogue", `after Enter: ${b.slice(-2).map((x) => x.kind + ":" + text(x))}`);
     await typeText("Count it.");
-    await press("Enter"); // dialogue -> character
+    await press("Enter"); // dialogue -> action (owner, 2026-12-01)
+    await press("3", [MOD_KEY]); // a cue
     // Tab accepts and stays; "(" offers extensions.
     await typeText("ine");
     s = await sug();
@@ -1282,7 +1342,8 @@ export async function runSuite({ driver, results, dataDir, screensDir }) {
     // Escape closes the list and stays in the editor; typing reopens it.
     await press("Enter");
     await typeText("hello");
-    await press("Enter"); // -> character
+    await press("Enter"); // -> action (owner, 2026-12-01)
+    await press("3", [MOD_KEY]); // a cue
     await typeText("oy");
     assert((await sug())?.items[0] === "OYELARAN", "OYELARAN offered");
     await press("Escape");
@@ -1293,8 +1354,7 @@ export async function runSuite({ driver, results, dataDir, screensDir }) {
     await press("Tab");
     await press("Enter");
     await typeText("Go.");
-    await press("Enter"); // -> character
-    await press("Enter"); // empty character -> action
+    await press("Enter"); // dialogue -> action
     // Scene heading: prefix, then a known location, then a time.
     await press("Tab", ["shift"]); // action -> heading
     await typeText("e");
