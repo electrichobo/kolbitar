@@ -13,7 +13,7 @@
 A free, offline screenwriting workspace where your script, scene cards, story bible, cork board, and production reports all work together.
 
 <p>
-  <a href="https://github.com/electrichobo/cirthscribe/releases/latest"><img alt="Get the latest release" src="https://img.shields.io/badge/GET_THE_APP-Download-BA4939?style=for-the-badge"></a>
+  <a href="https://github.com/electrichobo/kolbitar/releases/latest"><img alt="Get the latest release" src="https://img.shields.io/badge/GET_THE_APP-Download-BA4939?style=for-the-badge"></a>
   <a href="#see-it-in-action"><img alt="Explore screenshots" src="https://img.shields.io/badge/EXPLORE-The_App-444444?style=for-the-badge"></a>
 </p>
 
@@ -34,7 +34,7 @@ A free, offline screenwriting workspace where your script, scene cards, story bi
 </div>
 
 > [!IMPORTANT]
-> **Early release: 0.8.2 RC Alpha.** Kólbítar is in active testing, not yet a stable 1.0 release. Expect rough edges. Keep separate copies of important work using **File > Save As** or exports to PDF or Fountain. [Report issues](https://github.com/electrichobo/cirthscribe/issues) to help improve it.
+> **Early release: 0.8.2 RC Alpha.** Kólbítar is in active testing, not yet a stable 1.0 release. Expect rough edges. Keep separate copies of important work using **File > Save As** or exports to PDF or Fountain. [Report issues](https://github.com/electrichobo/kolbitar/issues) to help improve it.
 
 ---
 
@@ -71,12 +71,12 @@ Your screenplay should be the center of your writing process, not another file y
 
 ## Download and install
 
-**[Get Kólbítar from GitHub Releases](https://github.com/electrichobo/cirthscribe/releases)**
+**[Get Kólbítar from GitHub Releases](https://github.com/electrichobo/kolbitar/releases)**
 
 | Platform | Download | Requirements |
 | :--- | :--- | :--- |
-| **Windows** | [`Kolbítar_0.8.2_x64-setup.exe`](https://github.com/electrichobo/cirthscribe/releases) | Windows 10 or later, 64-bit |
-| **macOS** | [`Kolbítar_0.8.2_aarch64.dmg`](https://github.com/electrichobo/cirthscribe/releases) | macOS 11 or later, Apple silicon |
+| **Windows** | [`Kolbítar_0.8.2_x64-setup.exe`](https://github.com/electrichobo/kolbitar/releases) | Windows 10 or later, 64-bit |
+| **macOS** | [`Kolbítar_0.8.2_aarch64.dmg`](https://github.com/electrichobo/kolbitar/releases) | macOS 11 or later, Apple silicon |
 | **Linux** | [Build from source](#build-from-source) | No packaged release yet |
 
 > [!NOTE]
@@ -88,7 +88,7 @@ Your screenplay should be the center of your writing process, not another file y
 With the [GitHub CLI](https://cli.github.com/), on Windows:
 
 ```bash
-gh release download --repo electrichobo/cirthscribe --pattern "*x64-setup.exe"
+gh release download --repo electrichobo/kolbitar --pattern "*x64-setup.exe"
 ```
 
 For macOS, use `--pattern "*aarch64.dmg"` instead. There is no winget or Homebrew package yet.
@@ -240,7 +240,7 @@ The main window is the authority. Pop-out windows draw from it and send every ch
 ### Project structure
 
 ```text
-cirthscribe/
+kolbitar/
 ├── crates/cirth-core/   Core library (Rust)
 │   ├── src/             Model, store, layout, imports, exports, reports
 │   └── tests/           Integration tests, frozen older-format projects
@@ -260,8 +260,8 @@ cirthscribe/
 You need Rust (stable), Node.js 24, and the [Tauri 2 prerequisites](https://v2.tauri.app/start/prerequisites/) for your system.
 
 ```bash
-git clone https://github.com/electrichobo/cirthscribe.git
-cd cirthscribe
+git clone https://github.com/electrichobo/kolbitar.git
+cd kolbitar
 cargo test -p cirth-core
 cd app && npm ci && npm run build && cd ..
 cargo build -p cirthscribe --release
@@ -294,7 +294,7 @@ If you find a security problem, please don't post the details in a public issue.
 
 This alpha exists to find problems before a wider release, so every report helps.
 
-- **Report bugs and rough edges** in [Issues](https://github.com/electrichobo/cirthscribe/issues). Say which system and Kolbítar version you're on (Help > Licences… shows it), what you did, what you expected and what happened. Add a screenshot if it helps. Please don't attach a script you want to keep private; describe the problem or make a small test project instead.
+- **Report bugs and rough edges** in [Issues](https://github.com/electrichobo/kolbitar/issues). Say which system and Kolbítar version you're on (Help > Licences… shows it), what you did, what you expected and what happened. Add a screenshot if it helps. Please don't attach a script you want to keep private; describe the problem or make a small test project instead.
 - **Try it with other apps.** Open Kolbítar's exports in Final Draft, Word, Google Docs, Fountain apps or PDF readers, and import their files, then tell us what came through.
 - **Run a manual check.** [docs/testing/MANUAL_CHECKS.md](docs/testing/MANUAL_CHECKS.md) lists checks that need a person, many not yet run. Pick one for your system and post the result.
 - **Suggest improvements.** Describe what you were trying to do; that helps more than a specific solution.

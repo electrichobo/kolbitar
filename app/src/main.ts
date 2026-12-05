@@ -1969,7 +1969,7 @@ async function runMenu(id: string): Promise<void> {
         await invoke("open_releases_page");
         showBanner("The releases page is opening in your browser. Kolbítar never checks for updates by itself.");
       } catch (e) {
-        showBanner(`Could not open the releases page (https://github.com/electrichobo/cirthscribe/releases): ${e}`);
+        showBanner(`Could not open the releases page (https://github.com/electrichobo/kolbitar/releases): ${e}`);
       }
       break;
     case "licences":

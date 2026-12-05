@@ -54,7 +54,7 @@ export function createAbout() {
       ),
       el("p", { className: "about-attribution" }, "Based on Kolbítar by Jared Hoy"),
       el("p", {}, "Copyright © 2026 Jared Hoy (electrichobo)"),
-      el("p", {}, "Source code: ", el("span", { className: "about-url" }, "https://github.com/electrichobo/cirthscribe")),
+      el("p", {}, "Source code: ", el("span", { className: "about-url" }, "https://github.com/electrichobo/kolbitar")),
       el(
         "p",
         {},

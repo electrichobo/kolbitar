@@ -3795,7 +3795,7 @@ fn peek_file(path: String) -> Result<String, String> {
 /// writer's browser. Only on that click: the app never checks by itself.
 #[tauri::command]
 fn open_releases_page() -> Result<(), String> {
-    open_in_browser("https://github.com/electrichobo/cirthscribe/releases")
+    open_in_browser("https://github.com/electrichobo/kolbitar/releases")
 }
 
 /// Hand an http(s) address to the writer's browser (no shell is involved).
