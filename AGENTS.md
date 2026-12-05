@@ -5,7 +5,7 @@ Kolbítar is a free, open-source, offline-first desktop writing and production a
 ## Current stage (2026-10-30)
 
 A working application, not yet released, plus its product brief. M0–M7 are closed (`docs/m7/EXIT_REVIEW.md`).
-- M7 built optional extras: bring-your-own AI writing assistant (off by default), transparent scope disclosure, non-destructive diff engine, Google Docs/Sheets export workflows (`docs/M7_PLAN.md`).
+- M7 built optional extras: transparent scope disclosure, a non-destructive diff engine and Google Docs/Sheets export workflows (`docs/M7_PLAN.md`). The bring-your-own AI writing assistant is parked (owner, 2026-12-04): its dialog never contacted a provider, so nothing in the app opens it; the core pieces stay.
 - Carried (docs/m7/EXIT_REVIEW.md): manual checks N41–N48, N37–N40, N32–N36, the Mac run, external app tests.
 
 Later milestones (ROADMAP.md) are only planned. Never present a planned feature as working. Open items are listed in STATUS.md and docs/testing/MANUAL_CHECKS.md.

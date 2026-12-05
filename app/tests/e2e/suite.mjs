@@ -5685,7 +5685,7 @@ export async function runSuite({ driver, results, dataDir, screensDir }) {
     await waitFor(app, "!document.getElementById('grammar-dialog')?.open", "Grammar dialog closed");
   });
 
-  await test("Optional AI Assistant: off-by-default configuration, transparent scope disclosure, non-destructive block diffs, and accepted batch diff application", async () => {
+  await test("AI assistant, parked (owner, 2026-12-04): not reachable in the app; the core's off-by-default settings, scope disclosure and diffs still work", async () => {
     // 1. Open a clean fixture with reset
     await app.evaluate("__cirth.goHome()");
     await waitHome(app);
@@ -5737,31 +5737,11 @@ export async function runSuite({ driver, results, dataDir, screensDir }) {
     const enabledConfig = await app.evaluate("window.__cirth.ai.getConfig()");
     assert(enabledConfig.enabled === true, "AI configuration enabled");
 
-    // 6. UI Assistant Dialog: Open, Disclose Scope, Generate Suggestion, Apply Diffs
-    await app.evaluate("window.__cirth.menu('ai_tools')");
-    await waitFor(app, "document.getElementById('ai-dialog')?.open === true", "AI dialog open");
+    // 6. Parked (owner, 2026-12-04): nothing in the app opens the assistant.
+    await app.evaluate("(window.__cirth.menu('ai_tools'), true)");
+    await sleep(300);
+    assert(await app.evaluate("!document.getElementById('ai-dialog')"), "there is no AI dialog in the app");
 
-    // Scope banner populated
-    const bannerText = await app.evaluate("document.getElementById('ai-scope-banner')?.textContent");
-    assert(bannerText.includes("Scope Disclosure:"), `Scope banner populated: ${bannerText}`);
-
-    // Click Generate Suggestion
-    await app.evaluate("document.getElementById('ai-generate-btn')?.click()");
-    await waitFor(app, "document.querySelectorAll('#ai-diffs-container .ai-diff-row').length > 0", "Diffs generated and rendered");
-
-    const diffRows = await app.evaluate("document.querySelectorAll('#ai-diffs-container .ai-diff-row').length");
-    assert(diffRows > 0, `Diff rows rendered in container: ${diffRows}`);
-
-    // Accept Changes (Apply diffs)
-    await app.evaluate("document.getElementById('ai-apply-btn')?.click()");
-    await waitFor(app, "document.getElementById('ai-apply-btn')?.disabled === true", "Diffs applied and button disabled");
-
-    const bannerApplied = await app.evaluate("document.getElementById('ai-scope-banner')?.textContent");
-    assert(bannerApplied.includes("committed to manuscript journal") || bannerApplied.includes("accepted"), `Diffs committed reported: ${bannerApplied}`);
-
-    // Close Dialog
-    await app.evaluate("window.__cirth.ai.dialog.close()");
-    await waitFor(app, "!document.getElementById('ai-dialog')?.open", "AI dialog closed");
 
     // 7. Cleanup & Revert AI to disabled
     await app.evaluate(`

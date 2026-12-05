@@ -18,7 +18,7 @@ A free, offline screenwriting workspace where your script, scene cards, story bi
 </p>
 
 <p>
-  <img alt="Release: 0.8.2 RC Alpha" src="https://img.shields.io/badge/release-0.8.2_RC_Alpha-BB7A3B?style=flat-square">
+  <img alt="Release: 0.8.3 RC Alpha" src="https://img.shields.io/badge/release-0.8.3_RC_Alpha-BB7A3B?style=flat-square">
   <img alt="Windows and macOS" src="https://img.shields.io/badge/Windows_%7C_macOS-supported-555555?style=flat-square">
   <img alt="Offline first" src="https://img.shields.io/badge/offline-100%25-347C61?style=flat-square">
   <a href="LICENSE"><img alt="GPL-3.0-only license" src="https://img.shields.io/badge/license-GPL--3.0--only-555555?style=flat-square"></a>
@@ -34,7 +34,7 @@ A free, offline screenwriting workspace where your script, scene cards, story bi
 </div>
 
 > [!IMPORTANT]
-> **Early release: 0.8.2 RC Alpha.** Kólbítar is in active testing, not yet a stable 1.0 release. Expect rough edges. Keep separate copies of important work using **File > Save As** or exports to PDF or Fountain. [Report issues](https://github.com/electrichobo/kolbitar/issues) to help improve it.
+> **Early release: 0.8.3 RC Alpha.** Kólbítar is in active testing, not yet a stable 1.0 release. Expect rough edges. Keep separate copies of important work using **File > Save As** or exports to PDF or Fountain. [Report issues](https://github.com/electrichobo/kolbitar/issues) to help improve it.
 
 ---
 
@@ -75,8 +75,8 @@ Your screenplay should be the center of your writing process, not another file y
 
 | Platform | Download | Requirements |
 | :--- | :--- | :--- |
-| **Windows** | [`Kolbítar_0.8.2_x64-setup.exe`](https://github.com/electrichobo/kolbitar/releases) | Windows 10 or later, 64-bit |
-| **macOS** | [`Kolbítar_0.8.2_aarch64.dmg`](https://github.com/electrichobo/kolbitar/releases) | macOS 11 or later, Apple silicon |
+| **Windows** | [`Kolbítar_0.8.3_x64-setup.exe`](https://github.com/electrichobo/kolbitar/releases) | Windows 10 or later, 64-bit |
+| **macOS** | [`Kolbítar_0.8.3_aarch64.dmg`](https://github.com/electrichobo/kolbitar/releases) | macOS 11 or later, Apple silicon |
 | **Linux** | [Build from source](#build-from-source) | No packaged release yet |
 
 > [!NOTE]
@@ -282,10 +282,7 @@ What protects you and your work today:
 - **Your work is hard to lose.** Saves are atomic (written in full, then swapped in), backups roll for every project, and an untouched copy is kept before any format upgrade.
 - **Crashes stay local.** If the core hits an error, it writes a note to `logs/crash.log` in the app's data folder. Nothing is sent anywhere.
 
-Two things to know in 0.8.2:
-
-- The installers aren't code-signed yet. Check a download against the SHA-256 checksum on its release page: `certutil -hashfile <file> SHA256` on Windows, or `shasum -a 256 <file>` on a Mac.
-- The AI assistant isn't connected to any provider yet. Don't enter an API key in its settings, because this version would save the key inside the project file.
+The installers aren't code-signed yet. Check a download against the SHA-256 checksum on its release page: `certutil -hashfile <file> SHA256` on Windows, or `shasum -a 256 <file>` on a Mac.
 
 If you find a security problem, please don't post the details in a public issue. Open an issue that asks for a private contact, and the maintainer will reply.
 
@@ -305,13 +302,11 @@ This alpha exists to find problems before a wider release, so every report helps
 
 Kolbítar is in RC Alpha. Before a 1.0 release:
 
-- Fixes for the [known issues](#known-issues) below.
 - Testing with Final Draft and other screenwriting apps, and with PDFs from other apps.
 - Code-signed and notarized installers.
 - Screen reader and real input-method (IME) testing.
 - Chinese, Japanese and Korean in PDFs.
 - Linux builds, once the Windows and macOS versions are further along.
-- A working connection for the optional AI assistant, off by default, with every change previewed before it's accepted.
 
 [docs/ROADMAP.md](docs/ROADMAP.md) has the full milestone plan, and [STATUS.md](STATUS.md) lists what has and hasn't been tested on each system.
 
@@ -324,11 +319,7 @@ Kolbítar is in RC Alpha. Before a 1.0 release:
 
 ### Known issues
 
-Found in 0.8.2 and fixed for the next update:
-
-- On a Mac, the first launch after installing can show an empty Home screen. Quit Kolbítar and open it again.
-- Adding a card in the Notecard View right after adding feedback or an alternate take can say "Card not saved". Click again.
-- In PDFs, an Arabic phrase can have a little extra space on each side.
+- On a Mac, the first launch after installing has twice shown an empty Home screen. Home now says when it can't read your project list and offers Try again; if that doesn't help, quit Kolbítar and open it again. The cause isn't found yet.
 
 
 ## License

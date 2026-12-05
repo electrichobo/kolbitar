@@ -32,6 +32,7 @@ The following defaults allow progress without pretending the owner has already s
 | Git-like history | In-app snapshots/branches, no Git installation requirement; branch-isolated snapshots in SQLite (owner, 2026-10-29) | Done (M5) |
 | Alternatives | Block-level alternatives for dialogue, parentheticals, action, headings (owner, 2026-10-29) | Done (M5) |
 | Comments identity | Anonymous by default with optional author name/initials, fully offline (owner, 2026-10-29) | Done (M5) |
+| AI assistant | Parked (owner, 2026-12-04): hidden from the app and the README until a future version builds it properly; the core payload and diff code stays, with its tests | Parked |
 | PDF import | Best-guess import of screenplay PDFs with `pdf-extract` 0.12.1 (MIT; owner-approved 2026-11-03): elements from page position, with an import report; scans and locked files refused | Done (0.8.2) |
 | Notecard colours | Named storylines (A plot, B plot, an arc), each with a colour, shared by the whole project; a beat belongs to at most one. The Notecard View lays acts out as columns, with a grid of a row per storyline across the acts, and a season view of every script (owner, 2026-11-03). Schema v18 | Done (0.8.2) |
 

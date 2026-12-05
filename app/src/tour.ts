@@ -96,7 +96,7 @@ const TOUR_STEPS: TourStep[] = [
     badge: "10. Write Your Way",
     title: "Thoughts, focus, and every format",
     about:
-      "Thoughts is a scratchpad that travels with the project, and Free Writing holds ideas that belong to no project yet. Focus mode clears the screen and typewriter mode keeps your line centred. Beyond screenplays there are stage plays, multi-camera TV, comics, interactive stories and treatments, with an offline grammar check. An AI assistant is available if you want one; it is off until you turn it on, and nothing leaves your computer otherwise.",
+      "Thoughts is a scratchpad that travels with the project, and Free Writing holds ideas that belong to no project yet. Focus mode clears the screen and typewriter mode keeps your line centred. Beyond screenplays there are stage plays, multi-camera TV, comics, interactive stories and treatments, with an offline grammar check.",
     how: "View > Mode for focus and typewriter; File > New Project… to pick a format.",
     icon: "focus",
   },

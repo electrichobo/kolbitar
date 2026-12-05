@@ -1,13 +1,14 @@
 # Handoff
 
-Working state between agent sessions; see "Session Continuity & Constrained Takeover Protocol" in AGENTS.md. Last updated 2026-12-01.
+Working state between agent sessions; see "Session Continuity & Constrained Takeover Protocol" in AGENTS.md. Last updated 2026-12-04.
 
 ## Current Milestone & Goal
 
-**0.8.2** (owner, 2026-11-03): all of the owner's notes in `docs/0.8.2_PLAN.md` (sections A–C), plus the 0.8.1 known issues. Linux builds held back until Windows and macOS are further along (owner, 2026-11-03). 0.8.1 RC Alpha is tagged (`v0.8.1`); its GitHub release is the owner's step.
+**0.8.3** (owner, 2026-12-04): ship what is on `main` since v0.8.2 (the smoke-test fixes, editor keys, README) with the AI assistant parked. 0.8.2 and 0.8.1 are published as GitHub pre-releases. Linux builds held back until Windows and macOS are further along (owner, 2026-11-03). The repository is now `electrichobo/kolbitar` (renamed 2026-12-04; the old name redirects).
 
 ## Completed & Verified
 
+- **0.8.3 prep (2026-12-04, committed, tagged v0.8.3):** version 0.8.3 (Cargo workspace, `app/package.json`, lockfile); AI assistant parked (owner): no palette entry, menu case, dialog or tour sentence, README mentions removed, STATUS/AGENTS/DECISIONS say parked, e2e AI test checks it cannot be opened; README for 0.8.3 (badge, file names, one known issue left). Verified: core 205, app 2/2, CDP 94/94, WebDriver 93/94 (1 skipped IME), contract 4/4, notices 394. Windows installer `target/release/bundle/nsis/Kolbítar_0.8.3_x64-setup.exe` (17.34 MiB, SHA-256 96228bf9…2c2315). Since v0.8.2 on `main`: README rewrite (owner revised it), promo video uploaded by the owner (README plays it), repository rename with links updated (214425d).
 - **Editor keys (owner, 2026-12-01, committed):** Backspace/Delete inside a line remove one character (`deleteChar` in `app/src/keys.ts`; ProseMirror joined a one-letter line to the line above and kept the letter); Enter gives Action except after a Character or Parenthetical; Enter in a parenthetical keeps its ")" and closes one left open. Ctrl/Cmd+1-9 already set elements: a real Windows keypress (SendInput) works in the current build, so the owner's report is not reproduced. Tests: new "Editing keys" e2e; two tests updated for the new Enter rule; full CDP 94/94, contract 4/4. WebDriver 93/94 (1 skipped IME), after replacing `.tools/msedgedriver` with 158.0.4370.45 to match WebView2 158 (owner-approved download; the 155 driver is kept as `msedgedriver-155.exe.bak`).
 - **RC Alpha prep (2026-11-02):**
   - File > Export/Import Review Package… and palette entries (commands existed since M5 step 6, unreachable).
@@ -34,8 +35,8 @@ Working state between agent sessions; see "Session Continuity & Constrained Take
 
 ## In-Progress / Uncommitted State
 
-- None. PDF import committed.
+- None. 0.8.3 committed and tagged; the DMG is being built on GROGU.
 
 ## Next Immediate Step
 
-1. All of 0.8.2 and the four 0.8.1 known issues are built and pushed (efb20cf). Owner's first look at N55–N59 passes (2026-11-03). Next: the 0.8.2 release steps for Windows and macOS (version bump, README, installers). Linux builds held back.
+1. Build and run every suite, build the Windows installer, then (owner's go-ahead) commit, tag `v0.8.3`, push, and have GROGU build and smoke-test the DMG. The GitHub release is the owner's step.

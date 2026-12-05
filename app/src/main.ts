@@ -59,7 +59,7 @@ import { createComicDialog, type ComicScriptAnalysis } from "./comicdlg";
 import { createInteractiveDialog, type InteractiveGraph } from "./interactivedlg";
 import { createTreatmentDialog, type TreatmentDoc } from "./treatmentdlg";
 import { createGrammarDialog, type GrammarAnalysisReport } from "./grammardlg";
-import { createAiDialog, type AiConfig, type AiPayload, type AiDiffBlock } from "./aidlg";
+import type { AiConfig, AiPayload, AiDiffBlock } from "./aidlg";
 import { createTourDialog } from "./tour";
 import { installDictionary } from "./dictionary";
 import { installCommandPalette } from "./palette";
@@ -850,30 +850,7 @@ const grammarDialog = createGrammarDialog({
     }
   },
 });
-const aiDialog = createAiDialog({
-  onApplied: async () => {
-    if (lastOpen) {
-      await openWith("open_document", { id: lastOpen.document_id });
-    }
-  },
-  getSelectedBlockIds: () => {
-    if (!view) return [];
-    const ids: string[] = [];
-    const { from, to } = view.state.selection;
-    view.state.doc.nodesBetween(from, to, (node) => {
-      if (node.attrs.id && !ids.includes(node.attrs.id)) {
-        ids.push(node.attrs.id);
-      }
-    });
-    return ids;
-  },
-  getCurrentSceneId: () => {
-    if (!view) return null;
-    const $p = view.state.selection.$from;
-    const block = $p.depth ? $p.node(1) : null;
-    return block?.attrs.scene_id || null;
-  },
-});
+// The AI assistant (aidlg.ts) is parked: nothing in the app opens it (owner, 2026-12-04).
 const tourDialog = createTourDialog();
 if (branchIndicator) {
   branchIndicator.onclick = () => {
@@ -1432,7 +1409,6 @@ const commandPalette = installCommandPalette(
     { id: "tour", title: "Software Tour…", category: "Commands", run: () => tourDialog.open(true) },
     { id: "shortcuts", title: "Keyboard Shortcuts…", category: "Commands", run: () => void shortcuts.open() },
     { id: "grammar", title: "Grammar & Style Analyzer…", category: "Commands", run: () => void grammarDialog.show() },
-    { id: "ai", title: "AI Assistant…", category: "Commands", run: () => void aiDialog.show() },
     { id: "home", title: "Close Project (Go to Home)", category: "Commands", run: () => void goHome() },
   ],
   () => {
@@ -2013,9 +1989,6 @@ async function runMenu(id: string): Promise<void> {
     case "grammar_tools":
       if (lastOpen) await grammarDialog.show();
       break;
-    case "ai_tools":
-      if (lastOpen) await aiDialog.show();
-      break;
     case "home":
       await goHome();
       break;
@@ -2517,7 +2490,6 @@ $("structural").addEventListener("change", (e) => setStructural((e.target as HTM
       }),
   },
   ai: {
-    dialog: aiDialog,
     getConfig: () => invoke<AiConfig>("ai_get_config"),
     setConfig: (config: AiConfig) => invoke<void>("ai_set_config", { config }),
     preparePayload: (options: {
