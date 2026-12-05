@@ -24,7 +24,8 @@ A free, offline screenwriting workspace where your script, scene cards, story bi
   <a href="LICENSE"><img alt="GPL-3.0-only license" src="https://img.shields.io/badge/license-GPL--3.0--only-555555?style=flat-square"></a>
 </p>
 
-<!-- PROMO VIDEO GOES HERE. On github.com, edit README.md, delete this comment, and drag KolbitarPromo.webm onto this empty spot. GitHub uploads it and puts a link here that plays as a video. Keep a blank line above and below the link. -->
+[KolbitarPromo.webm](https://github.com/user-attachments/assets/3f66fd1c-950f-4b88-ae5c-17dfb40af0ac)
+
 
 <img src="docs/images/editor.png" alt="Kólbítar screenplay editor with scene navigation and color-coded story cards" width="100%">
 
