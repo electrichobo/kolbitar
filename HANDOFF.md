@@ -35,8 +35,8 @@ Working state between agent sessions; see "Session Continuity & Constrained Take
 
 ## In-Progress / Uncommitted State
 
-- None. 0.8.3 committed and tagged; the DMG is being built on GROGU.
+- None. GROGU's 0.8.3 smoke test (pass) is logged in `docs/testing/MANUAL_CHECKS.md`. The owner published the 0.8.3 GitHub pre-release with both installers (2026-12-04; GitHub drops the accent from asset names).
 
 ## Next Immediate Step
 
-1. Build and run every suite, build the Windows installer, then (owner's go-ahead) commit, tag `v0.8.3`, push, and have GROGU build and smoke-test the DMG. The GitHub release is the owner's step.
+1. 0.8.3 is released. Open: the cause of the slow first Home load on a fresh Mac install (the first page load gets no answer to `list_projects`; the reload hides it), Arabic word gaps inside a phrase in PDFs (about 1.4 times a space), the sample's placeholder beats, and the parked AI assistant.
